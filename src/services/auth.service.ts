@@ -47,6 +47,7 @@ export async function register(email: string, password: string, firstName?: stri
         data: {
           first_name: firstName || "",
           last_name: lastName || "",
+          rol: "estudiante",
         }
       }
     });
