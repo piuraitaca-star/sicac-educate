@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* SICAC Color Palette: #FB4141 (accent), #FAF7F3 (background), #212121 (text) */
+    --background: 36 33% 97%; /* #FAF7F3 - Warm white background */
+    --foreground: 0 0% 13%; /* #212121 - Dark text */
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 13%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 13%;
+
+    /* Primary color: Red accent (#FB4141) */
+    --primary: 0 77% 61%; /* #FB4141 - SICAC red accent */
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary: Dark gray */
+    --secondary: 0 0% 13%; /* #212121 - Dark text color */
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted colors using the warm background */
+    --muted: 36 33% 94%; /* Slightly darker version of background */
+    --muted-foreground: 0 0% 45%; /* Medium gray for muted text */
+
+    --accent: 0 77% 61%; /* #FB4141 - Same as primary */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 36 33% 90%; /* Light border based on background */
+    --input: 36 33% 95%; /* Input background */
+    --ring: 0 77% 61%; /* Focus ring using SICAC red */
+
+    --radius: 0.5rem;
+
+    /* Sidebar using SICAC colors */
+    --sidebar-background: 36 33% 97%;
+    --sidebar-foreground: 0 0% 13%;
+    --sidebar-primary: 0 77% 61%; /* SICAC red */
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 36 33% 90%;
+    --sidebar-accent-foreground: 0 0% 13%;
+    --sidebar-border: 36 33% 90%;
+    --sidebar-ring: 0 77% 61%;
+  }
+
+  .dark {
+    --background: 0 0% 5%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 7%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 0 77% 61%; /* White text on dark background */
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 217 2% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 217 2% 45%;
+    --muted-foreground: 215 2% 74%;
+
+    --accent: 217 2% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 217 2% 45%;
+    --input: 217 2% 45%;
+    --ring: 0 0% 100%;
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 358 76% 56%; /* Keep red for sidebar */
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 217 2% 45%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 217 2% 45%;
+    --sidebar-ring: 358 76% 56%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+/* Utilidades para responsividad y mobile */
+@layer utilities {
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 1rem);
+  }
+  
+  /* Ocultar scrollbar pero mantener funcionalidad */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  /* Contenedores responsive */
+  .container-responsive {
+    @apply w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Prevenir overflow horizontal */
+  .overflow-x-clip {
+    overflow-x: clip;
+  }
+  
+  /* Scroll horizontal suave para tabs */
+  .tabs-scroll {
+    @apply overflow-x-auto scrollbar-hide;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  /* Truncar texto largo en 2 líneas */
+  .text-ellipsis-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
